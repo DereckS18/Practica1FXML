@@ -1,5 +1,6 @@
 package ec.edu.espoch.calculadorainterfazfxml.controlador.interfaz;
 
+import ec.edu.espoch.calculadorainterfazfxml.controlador.modelo.ControladorOperaciones;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -50,6 +51,8 @@ public class InterfazPrincipalController {
     private Label lblMensajeValidacion;
 
     private final DecimalFormat formatoNumero;
+    
+    ControladorOperaciones controladorModelo= new ControladorOperaciones();
 
     public InterfazPrincipalController() {
         // Formato legible, sin notación científica y con punto decimal estándar
@@ -57,104 +60,25 @@ public class InterfazPrincipalController {
         this.formatoNumero = new DecimalFormat("#,##0.##########", simbolos);
     }
 
-    /**
-     * Se ejecuta automáticamente tras cargar el FXML.
-     * Quita el estado de error de un campo cuando el usuario vuelve a escribir.
-     */
+    
     @FXML
     private void initialize() {
-        configurarLimpiezaAlEditar(txtPrimerNumero);
-        configurarLimpiezaAlEditar(txtSegundoNumero);
-        restablecerEstadoVisual();
+
     }
 
-    /**
-     * Acción del botón "Sumar" (onAction="#onSumar").
-     */
     @FXML
     private void onSumar() {
-        limpiarEstilosErrorCampos();
-
-        String textoPrimero = txtPrimerNumero.getText() == null ? "" : txtPrimerNumero.getText().trim();
-        String textoSegundo = txtSegundoNumero.getText() == null ? "" : txtSegundoNumero.getText().trim();
-
-        BigDecimal primerNumero = validarYParsearNumero(textoPrimero, txtPrimerNumero, "primer número");
-        if (primerNumero == null) {
-            return;
-        }
-        BigDecimal segundoNumero = validarYParsearNumero(textoSegundo, txtSegundoNumero, "segundo número");
-        if (segundoNumero == null) {
-            return;
-        }
-
-        BigDecimal suma = primerNumero.add(segundoNumero);
-        lblResultado.setText(formatoNumero.format(suma));
-        aplicarEstadoResultadoExito("Suma calculada correctamente.");
+     String numOne=txtPrimerNumero.getText();
+     String numTwo=txtSegundoNumero.getText();
+     String respuesta=controladorModelo.controlarOperacion(numOne, numTwo);
+     lblResultado.setText(respuesta);
     }
 
-    /**
-     * Acción del botón "Limpiar" (onAction="#onLimpiar").
-     */
+                                                                        
     @FXML
     private void onLimpiar() {
-        txtPrimerNumero.clear();
-        txtSegundoNumero.clear();
-        limpiarEstilosErrorCampos();
-        restablecerEstadoVisual();
-        txtPrimerNumero.requestFocus();
-    }
-
-    /**
-     * Valida que el texto no esté vacío y represente un número decimal válido.
-     * Devuelve null (y marca el error en pantalla) si no lo es.
-     */
-    private BigDecimal validarYParsearNumero(String valor, TextField campo, String nombreCampo) {
-        if (valor.isEmpty()) {
-            marcarErrorCampo(campo, "Ingrese un valor en el campo " + nombreCampo + ".");
-            return null;
-        }
-
-        // Permite coma decimal convirtiéndola a punto
-        String normalizado = valor.replace(',', '.');
-
-        try {
-            return new BigDecimal(normalizado);
-        } catch (NumberFormatException ex) {
-            marcarErrorCampo(campo, "El valor del " + nombreCampo + " no es un número válido.");
-            return null;
-        }
-    }
-
-    private void marcarErrorCampo(TextField campo, String mensajeError) {
-        if (!campo.getStyleClass().contains(CLASE_CAMPO_ERROR)) {
-            campo.getStyleClass().add(CLASE_CAMPO_ERROR);
-        }
-        lblResultado.setText("—");
-        aplicarEstadoResultadoError(mensajeError);
-        campo.requestFocus();
-    }
-
-    private void limpiarEstilosErrorCampos() {
-        txtPrimerNumero.getStyleClass().remove(CLASE_CAMPO_ERROR);
-        txtSegundoNumero.getStyleClass().remove(CLASE_CAMPO_ERROR);
-    }
-
-    private void aplicarEstadoResultadoExito(String mensaje) {
-        panelResultado.getStyleClass().removeAll(CLASE_PANEL_ERROR, CLASE_PANEL_EXITO);
-        panelResultado.getStyleClass().add(CLASE_PANEL_EXITO);
-
-        lblMensajeValidacion.getStyleClass().removeAll(CLASE_MENSAJE_ERROR, CLASE_MENSAJE_EXITO);
-        lblMensajeValidacion.getStyleClass().add(CLASE_MENSAJE_EXITO);
-        lblMensajeValidacion.setText(mensaje);
-    }
-
-    private void aplicarEstadoResultadoError(String mensaje) {
-        panelResultado.getStyleClass().removeAll(CLASE_PANEL_ERROR, CLASE_PANEL_EXITO);
-        panelResultado.getStyleClass().add(CLASE_PANEL_ERROR);
-
-        lblMensajeValidacion.getStyleClass().removeAll(CLASE_MENSAJE_ERROR, CLASE_MENSAJE_EXITO);
-        lblMensajeValidacion.getStyleClass().add(CLASE_MENSAJE_ERROR);
-        lblMensajeValidacion.setText(mensaje);
+        txtPrimerNumero.setText("");
+        txtSegundoNumero.setText("");
     }
 
     private void restablecerEstadoVisual() {
@@ -168,4 +92,6 @@ public class InterfazPrincipalController {
         campo.textProperty().addListener((obs, valorAnterior, valorNuevo)
                 -> campo.getStyleClass().remove(CLASE_CAMPO_ERROR));
     }
+    
+   
 }

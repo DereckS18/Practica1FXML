@@ -1,3 +1,7 @@
 module-info.class
-ec\edu\espoch\calculadorainterfazfxml\App.class
 ec\edu\espoch\calculadorainterfazfxml\controlador\interfaz\InterfazPrincipalController.class
+ec\edu\espoch\calculadorainterfazfxml\modelo\interfaz\InterfazOperacion.class
+ec\edu\espoch\calculadorainterfazfxml\modelo\objeto\Operacion.class
+ec\edu\espoch\calculadorainterfazfxml\modelo\implementacion\Operaciones.class
+ec\edu\espoch\calculadorainterfazfxml\App.class
+ec\edu\espoch\calculadorainterfazfxml\controlador\modelo\ControladorOperaciones.class
